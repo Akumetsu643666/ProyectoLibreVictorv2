@@ -20,7 +20,7 @@ class JuegoOfertaAdapter(
         val tvTitulo: TextView = itemView.findViewById(R.id.tvTituloOferta)
         val tvPrecio: TextView = itemView.findViewById(R.id.tvPrecioOferta)
     }
-
+    private var ofertasCompletas: List<JuegoOferta> = ofertas.toList()
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OfertaViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_juego_oferta, parent, false)
@@ -63,8 +63,22 @@ class JuegoOfertaAdapter(
 
     override fun getItemCount(): Int = ofertas.size
 
+
     fun actualizarLista(nuevasOfertas: List<JuegoOferta>) {
+        ofertasCompletas = nuevasOfertas.toList()
         ofertas = nuevasOfertas
+        notifyDataSetChanged()
+    }
+
+    fun filtrarPorTitulo(texto: String) {
+        val consulta = texto.trim().lowercase()
+        ofertas = if (consulta.isEmpty()) {
+            ofertasCompletas.toList()
+        } else {
+            ofertasCompletas.filter { juego ->
+                juego.title.lowercase().contains(consulta)
+            }
+        }
         notifyDataSetChanged()
     }
 }

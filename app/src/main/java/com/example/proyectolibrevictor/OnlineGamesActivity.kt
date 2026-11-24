@@ -1,12 +1,15 @@
 package com.example.proyectolibrevictor
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -16,6 +19,7 @@ class OnlineGamesActivity : AppCompatActivity() {
 
     private lateinit var pbCargando: ProgressBar
     private lateinit var tvError: TextView
+    private lateinit var etBuscar: EditText
     private lateinit var rvOfertas: RecyclerView
     private lateinit var adapter: JuegoOfertaAdapter
 
@@ -27,6 +31,7 @@ class OnlineGamesActivity : AppCompatActivity() {
 
         pbCargando = findViewById(R.id.pbCargandoOnline)
         tvError = findViewById(R.id.tvEstadoErrorOnline)
+        etBuscar = findViewById(R.id.etBuscarOferta)
         rvOfertas = findViewById(R.id.rvOfertasOnline)
         val btnVolver = findViewById<Button>(R.id.btnVolverOnline)
 
@@ -40,6 +45,10 @@ class OnlineGamesActivity : AppCompatActivity() {
 
         rvOfertas.layoutManager = LinearLayoutManager(this)
         rvOfertas.adapter = adapter
+
+        etBuscar.doOnTextChanged { texto, _, _, _ ->
+            adapter.filtrarPorTitulo(texto?.toString().orEmpty())
+        }
 
         btnVolver.setOnClickListener {
             finish()
@@ -66,7 +75,7 @@ class OnlineGamesActivity : AppCompatActivity() {
                     tvError.visibility = View.VISIBLE
                 }
             } catch (e: Exception) {
-                android.util.Log.e("ONLINE_ERROR", "Fallo en consulta CheapShark", e)
+                Log.e("ONLINE_ERROR", "Fallo en consulta CheapShark", e)
                 pbCargando.visibility = View.GONE
                 tvError.text = "No se han podido cargar los datos. Comprueba tu conexión a Internet."
                 tvError.visibility = View.VISIBLE
