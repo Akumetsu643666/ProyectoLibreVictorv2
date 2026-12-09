@@ -47,6 +47,29 @@
         <activity
             android:name=".OnlineGamesActivity"
             android:exported="false" />
+        <activity
+            android:name=".MiPerfilActivity"
+            android:exported="false" />
+        <activity
+            android:name=".UsuariosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PerfilUsuarioActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FeedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CrearPostActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ConversacionesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

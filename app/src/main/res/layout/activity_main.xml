@@ -1,57 +1,95 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center">
+    android:fillViewport="true">
 
-    <ImageView
-        android:id="@+id/ivLogoPrincipal"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:src="@drawable/logo_app"
-        android:contentDescription="Logo de la aplicación"
-        android:scaleType="fitCenter"
-        android:layout_marginBottom="16dp"/>
-
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="ProyectoLibreVictor"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="32dp"/>
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center">
 
-    <Button
-        android:id="@+id/btnIrAgregar"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="Agregar Juego"
-        android:textSize="16sp"
-        android:layout_marginBottom="12dp"/>
+        <ImageView
+            android:id="@+id/ivLogoPrincipal"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/logo_app"
+            android:contentDescription="Logo de la aplicación"
+            android:scaleType="fitCenter"
+            android:layout_marginBottom="16dp" />
 
-    <Button
-        android:id="@+id/btnIrListado"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="Ver Lista de Juegos"
-        android:textSize="16sp"
-        android:layout_marginBottom="12dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ProyectoLibreVictor"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
 
-    <Button
-        android:id="@+id/btnIrModificar"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="Modificar Juegos"
-        android:textSize="16sp"
-        android:layout_marginBottom="12dp"/>
+        <Button
+            android:id="@+id/btnIrAgregar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Agregar Juego"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp" />
 
-    <Button
-        android:id="@+id/btnIrOnline"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="Ofertas Online"
-        android:textSize="16sp"/>
+        <Button
+            android:id="@+id/btnIrListado"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Ver Lista de Juegos"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp" />
 
-</LinearLayout>
+        <Button
+            android:id="@+id/btnIrModificar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Modificar Juegos"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnIrOnline"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Ofertas Online"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnIrMiPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Mi perfil"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnIrUsuarios"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Usuarios"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnIrFeed"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Feed Comunidad"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnIrMensajes"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Mensajes"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+</ScrollView>
